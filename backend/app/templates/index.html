@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crop Disease Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>AI Crop Disease Detection</h1>
+    <a class="link-btn" href="/dashboard">View Prediction History</a>
+  </header>
+
+  <main class="container">
+    <section class="card reveal-up upload-card">
+      <div class="card-head">
+        <h2>Upload Leaf Image</h2>
+        <p>Supported formats: JPG, JPEG, PNG, BMP, WEBP</p>
+      </div>
+
+      {% if not model_ready %}
+      <div class="status warning-box">
+        Model is not ready yet. {{ load_error }}
+      </div>
+      {% else %}
+      <div class="status success-box">
+        Model is loaded and ready for predictions.
+      </div>
+      {% endif %}
+
+      <div class="upload-grid">
+        <div class="upload-panel">
+          <form id="predict-form" class="upload-form">
+            <label class="file-picker" for="image-input">
+              <span class="file-picker-title">Choose Image</span>
+              <span class="file-picker-sub">Select a clear leaf image for best results</span>
+            </label>
+            <input type="file" id="image-input" name="file" accept="image/*" required />
+            <button id="predict-btn" type="submit">Predict Disease</button>
+          </form>
+
+          <div id="result" class="result hidden">
+            <h3>Prediction Result</h3>
+            <p><strong>Crop:</strong> <span id="crop-name">-</span></p>
+            <p><strong>Disease:</strong> <span id="disease-name">-</span></p>
+            <p><strong>Confidence:</strong> <span id="confidence">-</span></p>
+            <p id="message"></p>
+          </div>
+        </div>
+
+        <div class="preview-wrap reveal-scale">
+          <img id="image-preview" alt="Uploaded preview" />
+          <div class="preview-placeholder">Image preview appears here</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

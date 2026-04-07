@@ -1,0 +1,11 @@
+{
+  "name": "cropdetection-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "start": "npm --prefix frontend run start",
+    "frontend": "npm --prefix frontend run dev",
+    "backend": "python -m app.main"
+  }
+}

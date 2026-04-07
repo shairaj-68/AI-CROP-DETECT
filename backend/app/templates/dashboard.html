@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prediction Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Prediction History Dashboard</h1>
+    <a class="link-btn" href="/">Back to Prediction</a>
+  </header>
+
+  <main class="container">
+    <section class="card reveal-up">
+      <div class="card-head">
+        <h2>Recent Predictions</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Timestamp (UTC)</th>
+              <th>Image Name</th>
+              <th>Crop</th>
+              <th>Disease</th>
+              <th>Confidence</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in history %}
+            <tr>
+              <td>{{ row.created_at }}</td>
+              <td>{{ row.image_name }}</td>
+              <td>{{ row.crop_name }}</td>
+              <td>{{ row.disease_name }}</td>
+              <td>{{ '%.2f'|format(row.confidence * 100) }}%</td>
+              <td>
+                {% if row.uncertain %}
+                  <span class="badge warning">Low confidence</span>
+                {% else %}
+                  <span class="badge success">OK</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
